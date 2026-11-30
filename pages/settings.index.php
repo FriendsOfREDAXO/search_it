@@ -129,7 +129,7 @@ $content3[] = search_it_getSettingsFormSection(
             'type' => 'string',
             'id' => 'search_it_proxy_ignore',
             'name' => 'search_config[proxy_ignore]',
-            'label' => '',
+            'label' => $this->i18n('hostnames'),
             'value' => !empty($this->getConfig('proxy_ignore')) ? rex_escape($this->getConfig('proxy_ignore')) : '',
             'placeholder' => rex_escape($this->i18n('search_it_settings_proxy_ignore_placeholder')),
         ],

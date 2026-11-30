@@ -71,7 +71,7 @@ class SocketHelper
     public static function prepareSocket(string $scanurl): rex_socket
     {
         $socket = self::isProxyIgnored($scanurl)
-            ? SearchItDirectSocket::factoryURL($scanurl)
+            ? DirectSocket::factoryURL($scanurl)
             : rex_socket::factoryURL($scanurl);
         if (rex_version::compare(rex::getVersion(), '5.13', '>=')) {
             $socket->setOptions([

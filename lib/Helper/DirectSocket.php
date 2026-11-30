@@ -12,6 +12,6 @@ use rex_socket;
  * subclass the proxy is skipped, which is exactly what we want for the
  * destinations listed in the addon's proxy_ignore setting.
  */
-class SearchItDirectSocket extends rex_socket
+class DirectSocket extends rex_socket
 {
 }

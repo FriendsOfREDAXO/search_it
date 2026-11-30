@@ -7,15 +7,6 @@ use rex_addon;
 use rex_socket;
 use rex_version;
 
-/**
- * Direct-connection socket: bypasses the global socket_proxy setting from config.yml.
- *
- * Used only for destinations listed in the addon's `proxy_ignore` setting.
- */
-class SearchItDirectSocket extends rex_socket
-{
-}
-
 class SocketHelper
 {
     /**
@@ -35,14 +26,14 @@ class SocketHelper
      */
     public static function getProxyIgnoreList(): array
     {
-        $raw = rex_addon::get('search_it')->getConfig('proxy_ignore', 'localhost,127.0.0.1,::1');
+        $raw = rex_addon::get('search_it')->getConfig('proxy_ignore', '');
         $raw = trim((string) $raw);
         if ($raw === '') {
             return [];
         }
         $list = array_filter(array_map('trim', explode(',', $raw)));
         $list = array_map([self::class, 'normalizeHost'], $list);
-        return array_filter($list);
+        return array_values(array_filter($list));
     }
 
     /**

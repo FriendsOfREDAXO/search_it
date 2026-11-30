@@ -270,3 +270,4 @@ search_it_stats_searchterm_timestats_titletitle = Suchverlauf
 search_it_stats_searchterm_timestats_title = Übersicht für {0} über die letzten {1} Monate
 search_it_stats_searchterm_timestats_title0_all = alle Suchbegriffe
 search_it_stats_searchterm_timestats_title0_single = {0}
+search_it_settings_proxy_ignore_placeholder = z.B. localhost,127.0.0.1,::1

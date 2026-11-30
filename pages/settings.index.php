@@ -42,8 +42,6 @@ if (rex_post('config-submit', 'boolean')) {
 }
 
 
-$proxy_ignore_value = (string) $this->getConfig('proxy_ignore', 'localhost,127.0.0.1,::1');
-
 $content3 = [];
 
 // URL Addon Checkbox
@@ -125,8 +123,15 @@ $content3[] = search_it_getSettingsFormSection(
         $ssl_verify,
         [
             'type' => 'directoutput',
-            'output' => '<label for="search_it_proxy_ignore">' . $this->i18n('search_it_settings_proxy_ignore_label') . ':</label>' .
-                '<input type="text" name="search_config[proxy_ignore]" class="form-control" id="search_it_proxy_ignore" value="' . rex_escape($proxy_ignore_value) . '" style="margin-top: 4px;" />',
+            'output' => '<p>' . $this->i18n('search_it_settings_proxy_ignore_label') . ':</p>',
+        ],
+        [
+            'type' => 'string',
+            'id' => 'search_it_proxy_ignore',
+            'name' => 'search_config[proxy_ignore]',
+            'label' => '',
+            'value' => !empty($this->getConfig('proxy_ignore')) ? rex_escape($this->getConfig('proxy_ignore')) : '',
+            'placeholder' => rex_escape($this->i18n('search_it_settings_proxy_ignore_placeholder')),
         ],
     ], 'edit'
 );

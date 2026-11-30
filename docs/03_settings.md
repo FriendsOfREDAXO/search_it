@@ -60,6 +60,18 @@ Suchindex.
 Das kann hilfreich sein bei lokaler Entwicklung und der Nutzung von
 selbst-zertifizierten Zertifikaten )
 
+##### Hostnamen (Proxy-Einstellung ignorieren)
+
+Ist in der `config.yml` von REDAXO ein `socket_proxy` gesetzt, ruft Search it
+auch die eigenen Seiten über diesen Proxy ab. Kann der Proxy den eigenen Host
+nicht erreichen (z.B. `localhost` bei lokaler Entwicklung), schlägt die
+Indexierung fehl. Hier lassen sich kommagetrennt Hostnamen eintragen
+(z.B. `localhost,127.0.0.1,::1`), die beim Indexieren direkt und ohne Proxy
+abgerufen werden. Verglichen wird der exakte Hostname der abgerufenen URL,
+Platzhalter gibt es nicht.
+
+Das Feld ist standardmäßig leer, der Proxy wird dann wie bisher immer verwendet.
+
 ##### Logging
 
 Search it kann Warnungen und Fehler während der Indexierung im REDAXO System-Log protokollieren. Über zwei getrennte Checkboxen lässt sich das Logging für Artikel und URL-Addon-URLs einzeln aktivieren oder deaktivieren.

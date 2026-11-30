@@ -221,3 +221,9 @@ rex_config::remove('search_it', 'dont_use_socket');
 ```
 
 Wenn `dont_use_socket` aktiv ist, haben die Einstellungen für HTTP Auth und Index-URL keine Wirkung.
+
+`dont_use_socket` gilt nur für Artikel. URLs aus dem URL-Addon werden immer per HTTP abgerufen.
+
+## Indexierung hinter einem Proxy (socket_proxy)
+
+Ist in der `config.yml` ein `socket_proxy` gesetzt, gehen auch die Abrufe der eigenen Seiten über den Proxy. Erreicht der Proxy den eigenen Host nicht (z.B. `localhost` in der lokalen Entwicklung), trägt man den Hostnamen in den Einstellungen unter „Verbindungsoptionen“ im Feld „Hostnamen“ ein, z.B. `localhost,127.0.0.1`. Diese Hosts ruft Search it dann direkt ab, alle anderen Verbindungen von REDAXO (Installer usw.) laufen weiter über den Proxy.

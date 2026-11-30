@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 7.4.0 (2026-11-30)
+- Neu: Einstellung „Verbindungsoptionen → Hostnamen“ (`proxy_ignore`). Für die dort eingetragenen Hostnamen (kommagetrennt, z. B. `localhost,127.0.0.1`) ignoriert Search it beim Indexieren den in der `config.yml` gesetzten `socket_proxy` und ruft die Seiten direkt ab. Hilfreich bei lokaler Entwicklung hinter einem Pflicht-Proxy. Die Einstellung ist standardmäßig leer, ohne Eintrag ändert sich nichts. thx @KuehhornIT (#491)
+- Verständlichere Meldung nach dem kompletten Neuaufbau, wenn einzelne Seiten nicht indexiert werden konnten (z. B. HTTP 404): Statt „Fehler bei der Indexierung“ weist die Meldung darauf hin, dass der Index bis auf diese Seiten aufgebaut wurde.
+
 ## Version 7.3.0 (2026-10-04)
 - Performance: DB-Spalten werden in Transaktionen indexiert (Commit nach je 100 Zeilen) statt mit einem Commit pro Zeile.
 - Performance: Der Such-Cache wird nur noch geleert, wenn er Einträge enthält. Das `TRUNCATE` der beiden Cache-Tabellen kostete bei InnoDB bei jedem Speichern eines Slices spürbar Zeit, auch bei leerem Cache.

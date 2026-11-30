@@ -27,7 +27,8 @@ class FormBuilder
 
                 case 'string':
                     $n['label'] = '<label for="' . $element['id'] . '">' . $element['label'] . '</label>';
-                    $n['field'] = '<input type="text" name="' . $element['name'] . '" class="form-control" id="' . $element['id'] . '" value="' . $element['value'] . '" />';
+                    $placeholder = isset($element['placeholder']) && $element['placeholder'] !== '' ? ' placeholder="' . $element['placeholder'] . '"' : '';
+                    $n['field'] = '<input type="text" name="' . $element['name'] . '" class="form-control" id="' . $element['id'] . '"' . $placeholder . ' value="' . $element['value'] . '" />';
                     break;
 
                 case 'password':

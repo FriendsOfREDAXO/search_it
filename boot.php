@@ -160,6 +160,11 @@ if (rex::isBackend() && rex::getUser()) {
             'maxSuggestion' => '10'
         ));
     }
+    if (!$this->hasConfig('proxy_ignore')) {
+        $this->setConfig(array(
+            'proxy_ignore' => ''
+        ));
+    }
 }
 
 // former plugins

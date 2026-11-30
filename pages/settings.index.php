@@ -15,6 +15,7 @@ if (rex_post('config-submit', 'boolean')) {
 
         ['index_without_ssl_verification', 'bool'],
         ['index_host', 'string'],
+        ['proxy_ignore', 'string'],
         ['logging_articles', 'bool'],
         ['logging_urls', 'bool'],
 
@@ -99,8 +100,6 @@ $content3[] = search_it_getSettingsFormSection(
         ],
         $url_checkbox
         ,
-        $ssl_verify
-        ,
         [
             'type' => 'checkbox',
             'id' => 'search_it_logging_articles',
@@ -116,6 +115,23 @@ $content3[] = search_it_getSettingsFormSection(
             'label' => $this->i18n('search_it_settings_logging_urls_label'),
             'value' => '1',
             'checked' => $this->getConfig('logging_urls') ?? true
+        ],
+        [
+            'type' => 'directoutput',
+            'output' => '<h3>' . $this->i18n('search_it_settings_connection_options_title') . '</h3>',
+        ],
+        $ssl_verify,
+        [
+            'type' => 'directoutput',
+            'output' => '<p>' . $this->i18n('search_it_settings_proxy_ignore_label') . ':</p>',
+        ],
+        [
+            'type' => 'string',
+            'id' => 'search_it_proxy_ignore',
+            'name' => 'search_config[proxy_ignore]',
+            'label' => $this->i18n('hostnames'),
+            'value' => !empty($this->getConfig('proxy_ignore')) ? rex_escape($this->getConfig('proxy_ignore')) : '',
+            'placeholder' => rex_escape($this->i18n('search_it_settings_proxy_ignore_placeholder')),
         ],
     ], 'edit'
 );
@@ -168,7 +184,6 @@ if (true == rex_config::get('search_it', 'dont_use_socket')) {
 $fragment = new rex_fragment();
 $fragment->setVar('content', $content3, false);
 $content = $fragment->parse('core/page/grid.php');
-
 
 $formElements = [];
 $n = [];
